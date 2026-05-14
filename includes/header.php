@@ -20,14 +20,23 @@ $csrf = csrf_token();
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Pulse Athletics</title>
+  <title>Nike</title>
   <link rel="stylesheet" href="/Nike_clone/assets/css/style.css"/>
   <meta name="theme-color" content="#0a0a0a"/>
+
 </head>
 <body>
 <header class="site-header">
+
+
   <div class="container nav">
-    <a class="brand" href="/Nike_clone/index.php">Pulse Athletics</a>
+    <a class="brand" href="/Nike_clone/index.php" style="display:flex;align-items:center;gap:10px;">
+      <img src="/Nike_clone/assets/images/Nike.png" alt="Logo" style="height:26px;width:auto;object-fit:contain;"/>
+      <span>NIKE</span>
+    </a>
+
+
+
 
     <form class="nav-search" action="/Nike_clone/shop.php" method="get" role="search">
       <input type="text" name="q" placeholder="Search shoes, kits..." value="<?php echo e((string)$searchQuery); ?>"/>

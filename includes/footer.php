@@ -22,7 +22,8 @@
   </div>
   <div class="container footer-bottom">© <?php echo date('Y'); ?> Pulse Athletics. All placeholder content.</div>
 </footer>
-<script src="/Nike_clone/assets/js/main.js"></script>
+<script src="/Nike_clone/assets/js/main_no_theme.js"></script>
 </body>
 </html>
+
 

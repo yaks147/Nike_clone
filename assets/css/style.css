@@ -1,31 +1,46 @@
 :root{
-  --bg:#070707;
-  --panel:#0e0e0e;
-  --text:#f3f3f3;
-  --muted:rgba(255,255,255,.65);
-  --line:rgba(255,255,255,.12);
-  --accent:#ffffff;
-  --shadow:0 18px 50px rgba(0,0,0,.55);
+  /* Theme variables. Default follows system preference via JS/theme class.
+     If no theme class is set, use prefers-color-scheme below. */
+  --bg:#ffffff;
+  --panel:#f6f6f6;
+  --text:#0a0a0a;
+  --muted:rgba(0,0,0,.62);
+  --line:rgba(0,0,0,.12);
+  --accent:#000000;
+  --shadow:0 18px 50px rgba(0,0,0,.15);
   --radius:18px;
 }
+
+
 *{box-sizing:border-box}
 body{
   margin:0;
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-  background: radial-gradient(1200px 600px at 70% -10%, rgba(255,255,255,.09), transparent 60%), var(--bg);
+  background: radial-gradient(1200px 600px at 70% -10%, rgba(0,0,0,.06), transparent 60%), var(--bg);
   color:var(--text);
   line-height:1.4;
 }
+@media (prefers-color-scheme: dark){
+  /* Force the original (white) theme even if system is in dark mode */
+  body{ background: radial-gradient(1200px 600px at 70% -10%, rgba(0,0,0,.06), transparent 60%), var(--bg); }
+}
+
+
+
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .container{width:min(1120px, 92vw); margin-inline:auto;}
 
 .site-header{
   position:sticky; top:0; z-index:50;
-  background: rgba(7,7,7,.78);
+  background: rgba(255,255,255,.78);
   backdrop-filter: blur(10px);
   border-bottom:1px solid var(--line);
 }
+
+
+
+
 .nav{
   display:flex; align-items:center; justify-content:space-between;
   padding:14px 0;
@@ -66,11 +81,13 @@ a{color:inherit;text-decoration:none}
 .icon-btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.06);}
 .badge{
   min-width:22px; height:22px; padding:0 7px;
-  background: #fff; color:#000;
+  background: rgba(255,255,255,.95);
+  color: #000;
   border-radius:999px; font-weight:800;
   display:inline-flex; align-items:center; justify-content:center;
   font-size:12px;
 }
+
 
 .profile{position:relative;}
 .profile-btn{
@@ -83,12 +100,13 @@ a{color:inherit;text-decoration:none}
 .profile-menu{
   position:absolute; right:0; top:calc(100% + 10px);
   width:210px;
-  background: rgba(12,12,12,.96);
+  background: rgba(250,250,250,.96);
   border:1px solid var(--line);
   border-radius:12px;
   padding:10px;
   display:none;
 }
+
 .profile-menu.open{display:block}
 .profile-menu a{
   display:block; padding:10px 12px; border-radius:10px;
@@ -202,10 +220,10 @@ main{padding-bottom:40px}
   overflow:hidden;
   background: rgba(255,255,255,.03);
 }
-.gallery-main{aspect-ratio: 4/3; background:#0b0b0b}
+.gallery-main{aspect-ratio: 4/3; background: var(--panel)}
 .gallery-main img{width:100%; height:100%; object-fit:cover;}
 .gallery-thumbs{display:flex; gap:10px; padding:12px; border-top:1px solid var(--line)}
-.thumb{width:84px; height:62px; border-radius:12px; overflow:hidden; border:1px solid var(--line); cursor:pointer; background:#0b0b0b}
+.thumb{width:84px; height:62px; border-radius:12px; overflow:hidden; border:1px solid var(--line); cursor:pointer; background: var(--panel)}
 .thumb img{width:100%; height:100%; object-fit:cover}
 
 .panel{

@@ -51,12 +51,36 @@ $categories = $pdo->query('SELECT name FROM categories ORDER BY name ASC')->fetc
       if (!empty($_POST['delete_id'] ?? null)) {
         require_post();
         csrf_verify($_POST['csrf'] ?? null);
+
         $delId = (int)$_POST['delete_id'];
-        if ($delId>0){
-          $stmt = $pdo->prepare('DELETE FROM products WHERE id = :id');
-          $stmt->execute([':id'=>$delId]);
-          header('Location: /Nike_clone/admin/products.php');
-          exit;
+
+
+        if ($delId > 0) {
+          try {
+            $pdo->beginTransaction();
+
+            // Ensure deletion works even with references.
+            // Schema (database/nike_clone.sql):
+            // - cart: ON DELETE CASCADE
+            // - wishlist: ON DELETE CASCADE
+            // - order_items: product_id uses ON DELETE RESTRICT
+            //   so we must delete order_items rows first.
+            $pdo->prepare('DELETE FROM order_items WHERE product_id = :id')->execute([':id' => $delId]);
+            $pdo->prepare('DELETE FROM wishlist WHERE product_id = :id')->execute([':id' => $delId]);
+            $pdo->prepare('DELETE FROM cart WHERE product_id = :id')->execute([':id' => $delId]);
+
+            $pdo->prepare('DELETE FROM products WHERE id = :id')->execute([':id' => $delId]);
+
+            $pdo->commit();
+            header('Location: /Nike_clone/admin/products.php?deleted=1');
+            exit;
+          } catch (Throwable $ex) {
+            if ($pdo->inTransaction()) {
+              $pdo->rollBack();
+            }
+            header('Location: /Nike_clone/admin/products.php?deleted=0');
+            exit;
+          }
         }
       }
     ?>

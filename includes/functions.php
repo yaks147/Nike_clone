@@ -9,6 +9,14 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/../config/db.php';
 
+// Safety: some pages may accidentally call shop query with missing PDO.
+// Ensure a PDO instance is available to callers.
+if (!isset($pdo) || !($pdo instanceof PDO)) {
+    // Fallback should never trigger if config/db.php is correct.
+    throw new RuntimeException('PDO connection not initialized.');
+}
+
+
 function e(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }

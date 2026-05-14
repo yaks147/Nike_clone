@@ -1,8 +1,11 @@
 // Premium UI enhancements: scroll reveal + gallery interactions
 
 (function(){
+
+
   // Scroll reveal
   const els = document.querySelectorAll('.fade-in');
+
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(ent=>{
       if(ent.isIntersecting){

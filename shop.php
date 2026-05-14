@@ -35,6 +35,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $products = $stmt->fetchAll();
 
+
 $categories = $pdo->query('SELECT id,name FROM categories ORDER BY name ASC')->fetchAll();
 
 ?>
